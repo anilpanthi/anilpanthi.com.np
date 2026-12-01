@@ -1,15 +1,18 @@
 .head {
-    margin-top: 2.8rem;
-    grid-column: content-start / col-end 6;
-    grid-row: 1;
-    align-self: start;
-    position: relative;
-    z-index: 10;
+  padding-top: 2.8rem;
+  grid-column: full-start / full-end;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-row: 1;
+  align-self: start;
+  position: relative;
+  /* z-index: 20; */
 }
 
 .headerInner {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  grid-column: content-start / content-end;
+  width: 100%;
+  display: flex;
+  align-items: center;
+
 }

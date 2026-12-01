@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Manrope } from "next/font/google";
+import { Poppins, Manrope, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 
@@ -14,10 +14,16 @@ const manrope = Manrope({
   subsets: ["latin"],
 });
 
+const Geist = Geist_Mono({
+  variable: "--font-geist",
+  subsets: ["latin"],
+});
+
 export const viewport: Viewport = {
+  colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#9f0a0aff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#F8F7FC" },
+    { media: "(prefers-color-scheme: dark)", color: "#121119" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -101,7 +107,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${poppins.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${poppins.variable} ${Geist.variable}`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",s);}}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

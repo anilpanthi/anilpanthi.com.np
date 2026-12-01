@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "../Brand/Logo";
+import ThemeToggle from "../ThemeToggle";
 import styles from "./Nav.module.css";
 
 const links = [
@@ -10,7 +11,6 @@ const links = [
   { href: "/services", label: "Services" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/contact", label: "Contact" },
-  
 ];
 
 export default function Nav() {
@@ -34,6 +34,7 @@ export default function Nav() {
           </li>
         ))}
       </ul>
+      <ThemeToggle />
     </nav>
   );
 }

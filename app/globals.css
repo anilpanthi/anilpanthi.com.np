@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light dark;
+
   --primary: #5540BF;
   --primary-hover: #4533A5;
   --primary-light: #EEEAFE;
@@ -7,8 +9,8 @@
   --bg: #F8F7FC;
   --surface: #FFFFFF;
   --surface--secondary: #F0EEF7;
-  --heading: #242230;
-  --body-text: #625F6D;
+  --heading: #19162B;
+  --body-text: #5E5B6B;
   --muted-text: #898594;
   --border: #E6E3ED;
   --border-strong: #D1CDDE;
@@ -16,7 +18,7 @@
   /* Typography */
 
   --font-primary: var(--font-poppins);
-  --font-secondary: var(--font-manrope);
+  --font-secondary: var(--font-geist);
 
   /* Fontsize variables */
   --fs-xs: 1.2rem;   /* 12px */
@@ -49,7 +51,7 @@
   --grid-gutter: clamp(1.6rem, 2vw, 2.4rem);
   /* 0px floor because column-gap already adds --grid-gutter on both outer edges */
   --grid-margin: minmax(0px, 1fr);
-  --content-max-width: 144rem;
+  --content-max-width: 132rem;
   /* 1600px */
   --col-max: calc((var(--content-max-width) - (11 * var(--grid-gutter))) / 12);
 
@@ -74,10 +76,38 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --primary: #A496FF;
+  --primary-hover: #B6AAFF;
+  --primary-light: #292343;
+  --secondary: #F0EDF8;
+  --accent: #FF9069;
+  --bg: #121119;
+  --surface: #1B1923;
+  --surface--secondary: #24212E;
+  --heading: #F5F2FC;
+  --body-text: #C2BDCC;
+  --muted-text: #928C9E;
+  --border: #302C3B;
+  --border-strong: #464052;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --primary: #5540BF;
+  --primary-hover: #4533A5;
+  --primary-light: #EEEAFE;
+  --secondary: #242230;
+  --accent: #E96B3A;
+  --bg: #F8F7FC;
+  --surface: #FFFFFF;
+  --surface--secondary: #F0EEF7;
+  --heading: #19162B;
+  --body-text: #5E5B6B;
+  --muted-text: #898594;
+  --border: #E6E3ED;
+  --border-strong: #D1CDDE;
 }
 
 *,
@@ -108,8 +138,8 @@ body {
   min-height: 100vh;
   align-content: start;
   column-gap: var(--grid-gutter);
-  background-color: var(--bg-page);
-  color: var(--text-primary);
+  background-color: var(--bg);
+  color: var(--heading);
   line-height: 1.6;
   /* Col 1: Left Margin | Cols 2-13: 12 Content Cols | Col 14: Right Margin */
   grid-template-columns:

@@ -20,3 +20,19 @@
     display: block;
   }
 }
+
+:global(:root:has(> head > meta[name="color-scheme"][content="dark"])) .logoLight {
+  display: none;
+}
+
+:global(:root:has(> head > meta[name="color-scheme"][content="dark"])) .logoDark {
+  display: block;
+}
+
+:global(:root:has(> head > meta[name="color-scheme"][content="light"])) .logoLight {
+  display: block;
+}
+
+:global(:root:has(> head > meta[name="color-scheme"][content="light"])) .logoDark {
+  display: none;
+}
