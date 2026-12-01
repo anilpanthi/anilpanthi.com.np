@@ -1,0 +1,239 @@
+.pageGrid
+{
+    display: grid;
+    width: 100%;
+    min-height: 100vh;
+    align-content: start;
+    column-gap: var(--grid-gutter);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+
+    /* Col 1: Left Margin | Cols 2-13: 12 Content Cols | Col 14: Right Margin */
+    grid-template-columns:
+        [full-start] var(--grid-margin) [content-start] repeat(12, minmax(0, var(--col-max))) [content-end] var(--grid-margin) [full-end];
+}
+
+/* Full-bleed section (Cols 1-14) preserving internal 14-column alignment */
+.fullBleedSubgrid
+{
+    grid-column: full-start / full-end;
+    display: grid;
+    grid-template-columns: subgrid;
+}
+
+/* --------------------------------------------------------------------------
+ * Header (Spans Cols 2–13)
+ * -------------------------------------------------------------------------- */
+.headerBand
+{
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: 1.25rem;
+}
+
+.headerInner
+{
+    grid-column: content-start / content-end;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo
+{
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    color: inherit;
+}
+
+.navList
+{
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navLink
+{
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.navLink:hover
+{
+    color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+ * Hero Section (Full-bleed dark background, asymmetric 7/5 desktop split)
+ * -------------------------------------------------------------------------- */
+.heroBand
+{
+    background-color: var(--bg-dark);
+    color: var(--text-inverse);
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+    row-gap: 2.5rem;
+    align-items: center;
+}
+
+.heroCopy
+{
+    grid-column: content-start / span 12;
+}
+
+.eyebrow
+{
+    display: inline-block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #c4b5fd;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.heroTitle
+{
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.25rem;
+}
+
+.heroDescription
+{
+    color: #d4d0db;
+    max-width: 52ch;
+    margin: 0 0 2rem;
+    font-size: 1.0625rem;
+}
+
+.ctaButton
+{
+    display: inline-block;
+    background-color: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+}
+
+.heroVisual
+{
+    grid-column: content-start / span 12;
+    background: linear-gradient(135deg, #2e243d, #1f1929);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.75rem;
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    color: #c4b5fd;
+    font-size: 0.875rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+@media (min-width: 64rem)
+{
+    .heroCopy
+    {
+        grid-column: content-start / span 7;
+    }
+
+    .heroVisual
+    {
+        grid-column: span 5 / content-end;
+    }
+}
+
+/* --------------------------------------------------------------------------
+ * Feature Cards Section (3 cards x 4 columns = 12 inner columns)
+ * -------------------------------------------------------------------------- */
+.featuresSection
+{
+    grid-column: content-start / content-end;
+    display: grid;
+    grid-template-columns: subgrid;
+    padding-block: clamp(3rem, 6vw, 5rem);
+    row-gap: 2rem;
+}
+
+.sectionHeader
+{
+    grid-column: 1 / -1;
+}
+
+.sectionTitle
+{
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.card
+{
+    grid-column: span 12;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.625rem;
+    padding: 1.75rem;
+}
+
+.cardTitle
+{
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+}
+
+.cardText
+{
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+}
+
+@media (min-width: 48rem)
+{
+    .card
+    {
+        grid-column: span 6;
+    }
+}
+
+@media (min-width: 64rem)
+{
+    .card
+    {
+        grid-column: span 4;
+    }
+}
+
+/* --------------------------------------------------------------------------
+ * Footer (Full-bleed border, inner content in Cols 2–13)
+ * -------------------------------------------------------------------------- */
+.footerBand
+{
+    border-top: 1px solid var(--border-subtle);
+    padding-block: 2rem;
+    margin-top: auto;
+}
+
+.footerInner
+{
+    grid-column: content-start / content-end;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}

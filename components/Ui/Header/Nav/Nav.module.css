@@ -1,0 +1,25 @@
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11.2rem;
+}
+
+.navLinks {
+    list-style-type: none;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6rem;
+}
+
+.navLinks a {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--body-text);
+    transition: all 0.2s ease;
+    line-height: auto;
+}
