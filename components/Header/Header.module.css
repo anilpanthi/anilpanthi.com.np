@@ -1,0 +1,80 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--surface-elevated);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: headerScrollProgress linear both;
+      animation-timeline: scroll(root);
+      pointer-events: none;
+    }
+  }
+}
+
+@keyframes headerScrollProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.headerInner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  align-items: safe center;
+  gap: var(--grid-gutter);
+  padding-block: 1.4rem;
+}
+
+.headerInner > :first-child {
+  justify-self: start;
+}
+
+.headerInner > :last-child {
+  justify-self: end;
+}
+
+@media (max-width: 640px) {
+  .headerInner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    row-gap: 1.1rem;
+    padding-block: 1.1rem;
+  }
+
+  .headerInner > :first-child {
+    order: 1;
+  }
+
+  .headerInner > :last-child {
+    order: 2;
+  }
+
+  .headerInner > :nth-child(2) {
+    order: 3;
+    flex-basis: 100%;
+    padding-top: 0.9rem;
+    border-top: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  }
+}

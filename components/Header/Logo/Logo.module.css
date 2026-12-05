@@ -1,0 +1,39 @@
+.logoWrapper {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logoLight {
+    display: block;
+}
+
+.logoDark {
+    display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    .logoLight {
+        display: none;
+    }
+
+    .logoDark {
+        display: block;
+    }
+}
+
+:global(:root:has(> head > meta[name="color-scheme"][content="dark"])) .logoLight {
+    display: none;
+}
+
+:global(:root:has(> head > meta[name="color-scheme"][content="dark"])) .logoDark {
+    display: block;
+}
+
+:global(:root:has(> head > meta[name="color-scheme"][content="light"])) .logoLight {
+    display: block;
+}
+
+:global(:root:has(> head > meta[name="color-scheme"][content="light"])) .logoDark {
+    display: none;
+}

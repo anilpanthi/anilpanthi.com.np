@@ -1,0 +1,8 @@
+.description {
+    font-size: var(--fs-base);
+    line-height: 1.75;
+    color: var(--body-text);
+    text-align: left;
+    max-width: 54ch;
+    text-wrap: pretty;
+}

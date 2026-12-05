@@ -1,19 +1,37 @@
 
-import Nav from '@/components/Ui/Header/Nav/Nav';
-import pageStyle from './page.module.css';
-import Header from "@/components/Ui/Header/Header";
-import Hero from '@/components/Hero/Hero';
+import { cacheLife } from "next/cache";
+import About from "@/components/AboutMe/About";
+import styles from "./page.module.css";
+import Header from "@/components/Header/Header";
+import Hero from "@/components/Hero/Hero";
+import Services from "@/components/Services/Services";
+import ToolSets from "@/components/ToolSets/ToolSets";
+import Works from "@/components/Works/Works";
+import Contact from "@/components/Contact/Contact";
+import { Footer } from "@/components/Footer/Footer";
+// import Hero from "@/components/sections/Hero";
 
-export default function Home() {
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
+export default async function Home() {
+  const year = await getCurrentYear();
+
   return (
-    <div className="pageGrid">
-      <Header className='fullwidthsubgrid'>
-        <Nav />
-      </Header>
-      <main className={`fullwidthsubgrid ${pageStyle.main}`}>
-        <Hero/>
-     </main>
+    <div className="page-grid">
+      <Header />
+      <main className={`${styles.main} full-bleed`}>
+        <Hero />
+        <About />
+        <Services />
+        <ToolSets />
+        <Works />
+        <Contact />
+        <Footer year={year} />
+      </main>
     </div>
-
   );
 }

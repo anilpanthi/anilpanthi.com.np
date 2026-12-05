@@ -1,0 +1,15 @@
+.title {
+    color: var(--heading);
+    font-size: var(--fs-h2);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+}
+
+.hero {
+    font-size: var(--fs-display);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+}

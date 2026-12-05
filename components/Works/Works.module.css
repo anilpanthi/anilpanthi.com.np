@@ -1,0 +1,314 @@
+.section {
+    background-color: var(--surface--secondary);
+    border-block: 1px solid var(--border);
+}
+
+.inner {
+    grid-column: 2 / 14;
+    padding-block: var(--section-spacing);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.projectsList {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(5.6rem, 7vw, 8.8rem);
+}
+
+.projectRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(3.2rem, 5vw, 6.4rem);
+}
+
+.projectRowReverse .media {
+    order: 2;
+}
+
+.projectRowReverse .content {
+    order: 1;
+}
+
+.media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    padding: 2rem;
+    background:
+        radial-gradient(
+            ellipse 75% 65% at 15% 0%,
+            color-mix(in oklab, var(--primary) 16%, transparent) 0%,
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse 65% 65% at 95% 100%,
+            color-mix(in oklab, var(--accent) 14%, transparent) 0%,
+            transparent 70%
+        ),
+        var(--bg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.projectRow:hover .media {
+    transform: translateY(-5px);
+    border-color: color-mix(in oklab, var(--primary) 38%, var(--border));
+    box-shadow: var(--shadow-lg);
+}
+
+.browserFrame {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.browserBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    background-color: color-mix(in oklab, var(--surface--secondary) 60%, var(--surface));
+}
+
+.browserDots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.browserDots span {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background-color: var(--border-strong);
+}
+
+.browserDots span:nth-child(1) {
+    background-color: color-mix(in oklab, #f87171 75%, var(--border));
+}
+
+.browserDots span:nth-child(2) {
+    background-color: color-mix(in oklab, #fbbf24 75%, var(--border));
+}
+
+.browserDots span:nth-child(3) {
+    background-color: color-mix(in oklab, #34d399 75%, var(--border));
+}
+
+.browserUrl {
+    font-family: var(--font-secondary);
+    font-size: 1.1rem;
+    color: var(--muted-text);
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.25rem 1.1rem;
+    border-radius: 9999px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mediaNumber {
+    font-family: var(--font-secondary);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--primary);
+}
+
+.browserCanvas {
+    flex: 1;
+    padding: 2.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.4rem;
+    background:
+        radial-gradient(
+            ellipse 70% 55% at 80% 10%,
+            color-mix(in oklab, var(--primary) 8%, transparent) 0%,
+            transparent 70%
+        ),
+        var(--surface);
+}
+
+.canvasBadge {
+    align-self: flex-start;
+    font-family: var(--font-secondary);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+    background-color: var(--primary-light);
+    padding: 0.35rem 1rem;
+    border-radius: 9999px;
+}
+
+.canvasTitle {
+    font-family: var(--font-primary);
+    font-size: clamp(1.8rem, 2vw, 2.3rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--heading);
+    max-width: 18ch;
+}
+
+.canvasBlocks {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 1rem;
+    margin-top: auto;
+}
+
+.canvasBlockWide,
+.canvasBlock {
+    height: 5.2rem;
+    border-radius: 0.8rem;
+    background-color: var(--surface--secondary);
+    border: 1px solid var(--border);
+}
+
+.canvasBlockWide {
+    background: linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--primary) 14%, var(--surface--secondary)),
+        color-mix(in oklab, var(--accent) 10%, var(--surface--secondary))
+    );
+    border-color: color-mix(in oklab, var(--primary) 20%, var(--border));
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.projectMeta {
+    font-family: var(--font-secondary);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.projectTitle {
+    font-family: var(--font-primary);
+    font-size: clamp(2.2rem, 2.4vw, 2.8rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--heading);
+    line-height: 1.22;
+    margin-bottom: var(--space-sm);
+}
+
+.projectDescription {
+    font-size: var(--fs-base);
+    color: var(--body-text);
+    line-height: 1.72;
+    max-width: 48ch;
+    margin-bottom: var(--space-md);
+}
+
+.tagList {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: var(--space-lg);
+}
+
+.tag {
+    font-family: var(--font-secondary);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--heading);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    padding: 0.5rem 1.3rem;
+}
+
+.detailsButton {
+    align-self: flex-start;
+}
+
+@media (max-width: 900px) {
+    .projectRow {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+
+    .projectRowReverse .media,
+    .projectRowReverse .content {
+        order: initial;
+    }
+
+    .projectsList {
+        gap: var(--space-2xl);
+    }
+}
+
+@media (max-width: 768px) {
+    .inner {
+        grid-column: 2 / -2;
+        gap: var(--space-xl);
+    }
+
+    .media {
+        padding: 1.4rem;
+    }
+
+    .browserCanvas {
+        padding: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .media {
+        padding: 1.1rem;
+    }
+
+    .browserBar {
+        padding: 0.85rem 1rem;
+    }
+
+    .browserCanvas {
+        padding: 1.4rem;
+        gap: 1rem;
+    }
+
+    .canvasBlockWide,
+    .canvasBlock {
+        height: 3.8rem;
+    }
+
+    .detailsButton {
+        width: 100%;
+    }
+}
