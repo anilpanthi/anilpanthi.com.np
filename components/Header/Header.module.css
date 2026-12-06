@@ -53,28 +53,15 @@
   justify-self: end;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .headerInner {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    row-gap: 1.1rem;
+    gap: 1rem;
     padding-block: 1.1rem;
   }
 
   .headerInner > :first-child {
-    order: 1;
-  }
-
-  .headerInner > :last-child {
-    order: 2;
-  }
-
-  .headerInner > :nth-child(2) {
-    order: 3;
-    flex-basis: 100%;
-    padding-top: 0.9rem;
-    border-top: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+    margin-inline-end: auto;
   }
 }
