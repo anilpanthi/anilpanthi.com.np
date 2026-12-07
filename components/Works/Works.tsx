@@ -44,6 +44,8 @@ const PROJECTS: ProjectItem[] = [
             "An educational consultancy platform helping students explore study destinations, programs, and guidance services with a structured Strapi CMS backend.",
         tags: ["React.js", "TypeScript", "Strapi CMS"],
         href: "/portfolio/revive-educare-network",
+        image: "/coming-soon.png",
+        imageAlt: "Revive Educare Network preview coming soon",
     },
     {
         id: "antiqcode",
@@ -55,6 +57,8 @@ const PROJECTS: ProjectItem[] = [
             "A modern software studio and digital agency showcase featuring crisp visual storytelling, reusable component architecture, and responsive performance.",
         tags: ["React.js", "TypeScript", "Strapi CMS", "Figma"],
         href: "/portfolio/antiqcode",
+        image: "/coming-soon.png",
+        imageAlt: "AntiqCode preview coming soon",
     },
 ];
 
