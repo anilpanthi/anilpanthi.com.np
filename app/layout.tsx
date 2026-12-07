@@ -32,15 +32,15 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://anilpanthi.com.np"),
   title: {
-    default: "Anil Panthi | Software Engineer & Full Stack Developer",
+    default: "Anil Panthi | Full Stack Developer",
     template: "%s | Anil Panthi",
   },
   description:
-    "Personal portfolio of Anil Panthi — Software Engineer and Full Stack Developer. Explore projects, technical skills, experience, and contact details.",
+    "Personal portfolio of Anil Panthi — Full Stack Developer. Explore projects, technical skills, experience, and contact details.",
   keywords: [
     "Anil Panthi",
-    "Software Engineer",
     "Full Stack Developer",
+    "Ui/Ux Engineer",
     "Web Developer",
     "Frontend Developer",
     "Next.js",
@@ -60,23 +60,23 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://anilpanthi.com.np",
     siteName: "Anil Panthi",
-    title: "Anil Panthi | Software Engineer & Full Stack Developer",
+    title: "Anil Panthi | Full Stack Developer",
     description:
-      "Personal portfolio of Anil Panthi — Software Engineer and Full Stack Developer showcasing projects, technical expertise, and experience.",
+      "Personal portfolio of Anil Panthi — Ui/Ux Engineer and Full Stack Developer showcasing projects, technical expertise, and experience.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Anil Panthi - Software Engineer & Full Stack Developer",
+        alt: "Anil Panthi - Full Stack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anil Panthi | Software Engineer & Full Stack Developer",
+    title: "Anil Panthi | Full Stack Developer",
     description:
-      "Personal portfolio of Anil Panthi — Software Engineer and Full Stack Developer showcasing projects, technical expertise, and experience.",
+      "Personal portfolio of Anil Panthi — Ui/Ux Engineer and Full Stack Developer showcasing projects, technical expertise, and experience.",
     creator: "@anilpanthi",
     images: ["/og-image.png"],
   },
