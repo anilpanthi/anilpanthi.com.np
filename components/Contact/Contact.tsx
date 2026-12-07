@@ -9,17 +9,33 @@ import Reveal from "../Ui/Reveal/Reveal";
 import Tagline from "../Ui/Taglines/Tagline";
 import Title from "../Ui/Titles/Title";
 import MessageEditor from "./MessageEditor";
+import MultiSelectDropdown from "./MultiSelectDropdown";
 import styles from "./Contact.module.css";
+
+const PROJECT_BUILD_OPTIONS = [
+    { value: "website", label: "Business or Portfolio Website" },
+    { value: "webapp", label: "Full-Stack Web Application" },
+    { value: "saas", label: "SaaS or Admin Dashboard" },
+    { value: "ecommerce", label: "E-Commerce Storefront" },
+    { value: "cms", label: "CMS & Content Platform" },
+    { value: "ui-ux", label: "UI/UX Design & Design System" },
+    { value: "performance", label: "Performance, SEO & Redesign" },
+    { value: "other", label: "Other" },
+] as const;
 
 export default function Contact() {
     const [formData, setFormData] = useState({
         name: "",
         email: "",
+        projectTypes: [] as string[],
+        otherProjectType: "",
         message: "",
     });
     const [messageEmpty, setMessageEmpty] = useState(true);
+    const [projectTypeError, setProjectTypeError] = useState("");
     const [messageError, setMessageError] = useState("");
     const [submitted, setSubmitted] = useState(false);
+    const projectTypeTriggerRef = useRef<HTMLButtonElement | null>(null);
     const messageEditorRef = useRef<Editor | null>(null);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -39,14 +55,26 @@ export default function Contact() {
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (formData.projectTypes.length === 0) {
+            setProjectTypeError("Please select at least one option.");
+            projectTypeTriggerRef.current?.focus();
+            return;
+        }
         if (messageEmpty) {
             setMessageError("Please enter your message before submitting.");
             messageEditorRef.current?.commands.focus();
             return;
         }
+        setProjectTypeError("");
         setMessageError("");
         setSubmitted(true);
-        setFormData({ name: "", email: "", message: "" });
+        setFormData({
+            name: "",
+            email: "",
+            projectTypes: [],
+            otherProjectType: "",
+            message: "",
+        });
         setMessageEmpty(true);
     };
 
@@ -93,7 +121,61 @@ export default function Contact() {
                                 className={styles.input}
                             />
                         </div>
+                        <div className={styles.field}>
+                            <label
+                                id="contact-project-type-label"
+                                htmlFor="contact-project-type"
+                                className={styles.label}
+                            >
+                                What are you trying to build
+                                <span className={styles.required} aria-hidden="true">*</span>
+                            </label>
+                            <MultiSelectDropdown
+                                id="contact-project-type"
+                                labelId="contact-project-type-label"
+                                options={PROJECT_BUILD_OPTIONS}
+                                selected={formData.projectTypes}
+                                required
+                                hasError={Boolean(projectTypeError)}
+                                describedBy={projectTypeError ? "contact-project-type-error" : undefined}
+                                buttonRef={projectTypeTriggerRef}
+                                onChange={(projectTypes) => {
+                                    setFormData((prev) => ({
+                                        ...prev,
+                                        projectTypes,
+                                        ...(projectTypes.includes("other")
+                                            ? {}
+                                            : { otherProjectType: "" }),
+                                    }));
+                                    if (projectTypes.length > 0 && projectTypeError) {
+                                        setProjectTypeError("");
+                                    }
+                                    if (submitted) setSubmitted(false);
+                                }}
+                            />
+                            {projectTypeError && (
+                                <p id="contact-project-type-error" className={styles.fieldError} role="alert">
+                                    {projectTypeError}
+                                </p>
+                            )}
+                        </div>
 
+                        {formData.projectTypes.includes("other") && (
+                            <div className={styles.field}>
+                                <label htmlFor="contact-other-project" className={styles.label}>
+                                    Please specify
+                                </label>
+                                <input
+                                    id="contact-other-project"
+                                    name="otherProjectType"
+                                    type="text"
+                                    value={formData.otherProjectType}
+                                    onChange={handleChange}
+                                    placeholder="Briefly describe what you are building"
+                                    className={styles.input}
+                                />
+                            </div>
+                        )}
                         <div className={styles.field}>
                             <label
                                 id="contact-message-label"
