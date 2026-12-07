@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import Link from "next/link";
+import { scrollToHashTarget } from "../Ui/scrollToHash";
 import {
     ArrowRight,
     ChevronLeft,
@@ -202,14 +202,15 @@ export default function ServiceCarousel() {
                                     ))}
                                 </ul>
 
-                                <Link
+                                <a
                                     href="#contact"
                                     className={styles.cardLink}
                                     tabIndex={isActive ? undefined : -1}
+                                    onClick={(e) => scrollToHashTarget("#contact", e)}
                                 >
                                     <span>Discuss this service</span>
                                     <ArrowRight size={15} aria-hidden="true" />
-                                </Link>
+                                </a>
                             </article>
                         );
                     })}

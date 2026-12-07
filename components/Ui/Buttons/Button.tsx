@@ -1,6 +1,7 @@
 "use client";
 import React from 'react'
 import Link from 'next/link'
+import { scrollToHashTarget } from '../scrollToHash'
 import styles from './Button.module.css'
 
 export type ButtonAppearance =
@@ -73,13 +74,38 @@ export const Button: React.FC<ButtonProps> = ({
     )
 
     if (href) {
+        const isHashLink = href.startsWith('#')
+        const { onClick, target, ...anchorRest } = rest as React.AnchorHTMLAttributes<HTMLAnchorElement>
+
+        if (isHashLink) {
+            return (
+                <a
+                    href={href}
+                    target={target}
+                    className={classes}
+                    data-motion-action="true"
+                    onClick={(event) => {
+                        onClick?.(event)
+                        if (!target || target === '_self') {
+                            scrollToHashTarget(href, event)
+                        }
+                    }}
+                    {...anchorRest}
+                >
+                    {content}
+                </a>
+            )
+        }
+
         return (
             <Link
                 href={href}
                 prefetch
+                target={target}
                 className={classes}
                 data-motion-action="true"
-                {...(rest as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
+                onClick={onClick}
+                {...anchorRest}
             >
                 {content}
             </Link>

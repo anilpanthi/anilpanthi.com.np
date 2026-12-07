@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { scrollToHashTarget } from "../../Ui/scrollToHash";
 import styles from "./Nav.module.css";
 
 const links = [
@@ -144,14 +144,17 @@ export default function Nav() {
       >
         {links.map(({ href, label }) => (
           <li key={href}>
-            <Link
+            <a
               href={href}
               className={pathname === href ? styles.active : ""}
               aria-current={pathname === href ? "page" : undefined}
-              onClick={handleLinkClick}
+              onClick={(event) => {
+                handleLinkClick();
+                scrollToHashTarget(href, event);
+              }}
             >
               <span>{label}</span>
-            </Link>
+            </a>
           </li>
         ))}
       </ul>

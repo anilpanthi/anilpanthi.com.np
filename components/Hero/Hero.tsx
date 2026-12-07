@@ -5,6 +5,7 @@ import { Button } from '@/components/Ui/Buttons/Button';
 import { Tagline } from '@/components/Ui/Taglines/Tagline';
 import { Title } from '@/components/Ui/Titles/Title';
 import { Description } from '@/components/Ui/Descriptions/Description';
+import { scrollToHashTarget } from '@/components/Ui/scrollToHash';
 
 import HeroStyle from './Hero.module.css';
 
@@ -45,7 +46,11 @@ export default function Hero() {
                     </Button>
                 </div>
 
-                <a href="#about" className={HeroStyle.scrollExplore}>
+                <a
+                    href="#about"
+                    className={HeroStyle.scrollExplore}
+                    onClick={(e) => scrollToHashTarget('#about', e)}
+                >
                     <span className={HeroStyle.scrollPill} aria-hidden="true">
                         <ArrowDown size={14} />
                     </span>
