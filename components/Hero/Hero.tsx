@@ -16,12 +16,12 @@ export default function Hero() {
             <div className={HeroStyle.hero}>
                 <Tagline style={{ marginBottom: 'var(--space-sm)' }}>Anil Panthi</Tagline>
                 <Title as="h1" style={{ marginBottom: 'var(--space-md)' }}>
-                    I Build Digital
-                    Experiences That
-                    Make an <span className={HeroStyle.titleAccent}>Impact</span>.
+                    Building Modern Web
+                    Products People{' '}
+                    <span className={HeroStyle.titleAccent}>Trust</span>.
                 </Title>
                 <Description style={{ marginBottom: 'var(--space-lg)' }}>
-                    I design and develop web applications that are fast, reliable, and easy to use. My goal is to turn complex ideas into practical, well-built solutions that make a real difference.
+                    I love taking a rough idea and shaping it into something fast, thoughtful, and genuinely enjoyable to use. Whether it&apos;s a clean website or a full web app, I care about the small details that make it feel effortless.
                 </Description>
 
                 <div className={HeroStyle.ctalinks}>

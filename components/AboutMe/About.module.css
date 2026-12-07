@@ -5,9 +5,9 @@
 }
 
 .abtLeft {
-    grid-column: 2 / 8;
+    grid-column: 2 / 7;
     display: flex;
-    justify-content: center;
+    justify-content: start;
     padding-right: var(--space-lg);
 }
 
@@ -32,16 +32,12 @@
     z-index: -1;
     border-radius: var(--radius-lg);
     background:
-        radial-gradient(
-            circle at 24% 20%,
+        radial-gradient(circle at 24% 20%,
             color-mix(in oklab, var(--primary) 26%, transparent) 0%,
-            transparent 60%
-        ),
-        radial-gradient(
-            circle at 82% 85%,
+            transparent 60%),
+        radial-gradient(circle at 82% 85%,
             color-mix(in oklab, var(--accent) 22%, transparent) 0%,
-            transparent 60%
-        );
+            transparent 60%);
     filter: blur(28px);
     pointer-events: none;
 }
@@ -236,7 +232,7 @@
         transform: translate3d(0, 3.2rem, 0) rotate(0deg) scale(0.92);
     }
 
-    .phasePending .abtRightInner > * {
+    .phasePending .abtRightInner>* {
         opacity: 0;
         transform: translate3d(0, 2.2rem, 0);
     }
@@ -265,30 +261,31 @@
             filter 0.45s ease;
     }
 
-    .phaseEntering .abtRightInner > * {
+    .phaseEntering .abtRightInner>* {
         transition:
             opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
             transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .phaseEntering .abtRightInner > :nth-child(1) {
+    .phaseEntering .abtRightInner> :nth-child(1) {
         transition-delay: 0.08s;
     }
 
-    .phaseEntering .abtRightInner > :nth-child(2) {
+    .phaseEntering .abtRightInner> :nth-child(2) {
         transition-delay: 0.16s;
     }
 
-    .phaseEntering .abtRightInner > :nth-child(3) {
+    .phaseEntering .abtRightInner> :nth-child(3) {
         transition-delay: 0.24s;
     }
 
-    .phaseEntering .abtRightInner > :nth-child(4) {
+    .phaseEntering .abtRightInner> :nth-child(4) {
         transition-delay: 0.32s;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .stackCard,
     .portraitImage {
         transition: none;

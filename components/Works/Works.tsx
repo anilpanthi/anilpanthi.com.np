@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Button } from "../Ui/Buttons/Button";
+import Description from "../Ui/Descriptions/Description";
 import Reveal from "../Ui/Reveal/Reveal";
 import Tagline from "../Ui/Taglines/Tagline";
 import Title from "../Ui/Titles/Title";
@@ -63,7 +64,12 @@ export default function Works() {
             <div className={styles.inner}>
                 <Reveal direction="up" className={styles.header}>
                     <Tagline style={{ marginBottom: "var(--space-sm)" }}>My Works</Tagline>
-                    <Title id="works-heading">Selected Projects</Title>
+                    <Title id="works-heading" style={{ marginBottom: "var(--space-sm)" }}>
+                        Things I&apos;ve Built
+                    </Title>
+                    <Description>
+                        A few real-world websites and platforms I&apos;ve helped bring to life.
+                    </Description>
                 </Reveal>
 
                 <div className={styles.projectsList}>

@@ -12,13 +12,21 @@ import {
     CopilotLogo,
     CursorLogo,
     ExpressLogo,
+    FigmaLogo,
+    GeminiLogo,
     HtmlCssLogo,
     JavaScriptLogo,
+    MongoLogo,
+    MysqlLogo,
     NextJsLogo,
     NodeJsLogo,
+    PayloadLogo,
+    PhpLogo,
+    PostgresLogo,
     PrismaLogo,
     ReactLogo,
     SanityLogo,
+    SqliteLogo,
     StrapiLogo,
     TailwindLogo,
     TypeScriptLogo,
@@ -40,27 +48,43 @@ const TOOL_CATEGORIES: ToolCategory[] = [
         id: "ai-tools",
         category: "AI tools and agents",
         tools: [
+            { name: "Google Gemini", logo: <GeminiLogo /> },
             { name: "Claude", logo: <ClaudeLogo /> },
             { name: "Cursor", logo: <CursorLogo /> },
-            { name: "GitHub Copilot", logo: <CopilotLogo /> },
             { name: "ChatGPT", logo: <ChatGPTLogo /> },
+        ],
+    },
+
+    {
+        id: "databse",
+        category: "Database",
+        tools: [
+            { name: "Mysql", logo: <MysqlLogo /> },
+            { name: "Postgres", logo: <PostgresLogo /> },
+            { name: "Sqlite", logo: <SqliteLogo /> },
+            { name: "MongoDB", logo: <MongoLogo /> }
         ],
     },
     {
         id: "languages",
-        category: "Languages",
+        category: "Programming Languages",
         tools: [
-            { name: "TypeScript", logo: <TypeScriptLogo /> },
+            { name: "PHP", logo: <PhpLogo /> },
             { name: "JavaScript", logo: <JavaScriptLogo /> },
+            { name: "TypeScript", logo: <TypeScriptLogo /> },
+
         ],
     },
+
     {
         id: "frontend",
-        category: "Frontend",
+        category: "Frontend (UI/UX)",
         tools: [
-            { name: "React", logo: <ReactLogo /> },
+
             { name: "HTML5 & CSS3", logo: <HtmlCssLogo /> },
+            { name: "Figma", logo: <FigmaLogo /> },
             { name: "Tailwind CSS", logo: <TailwindLogo /> },
+            { name: "React", logo: <ReactLogo /> },
         ],
     },
     {
@@ -68,16 +92,17 @@ const TOOL_CATEGORIES: ToolCategory[] = [
         category: "Frameworks",
         tools: [
             { name: "Next.js", logo: <NextJsLogo /> },
+            { name: "React.js", logo: <ReactLogo /> },
             { name: "Node.js", logo: <NodeJsLogo /> },
             { name: "Express", logo: <ExpressLogo /> },
-            { name: "Prisma", logo: <PrismaLogo /> },
+
         ],
     },
     {
         id: "cms",
         category: "Content management systems",
         tools: [
-            { name: "Sanity", logo: <SanityLogo /> },
+            { name: "Payload", logo: <PayloadLogo /> },
             { name: "Strapi", logo: <StrapiLogo /> },
             { name: "WordPress", logo: <WordPressLogo /> },
         ],
@@ -95,7 +120,7 @@ export default function ToolSets() {
         <section className={`full-bleed ${styles.section}`} aria-labelledby="toolsets-heading">
             <div className={styles.inner}>
                 <Reveal direction="up" className={styles.accordion}>
-                    {TOOL_CATEGORIES.map(({ id, category, tools }) => {
+                    {TOOL_CATEGORIES.map(({ id, category, tools }, index) => {
                         const isOpen = openId === id;
                         const panelId = `toolset-panel-${id}`;
                         const triggerId = `toolset-trigger-${id}`;
@@ -117,7 +142,7 @@ export default function ToolSets() {
                                         <span className={styles.category}>{category}</span>
                                         <span className={styles.triggerMeta}>
                                             <span className={styles.count}>
-                                                {String(tools.length).padStart(2, "0")}
+                                                {String(index + 1).padStart(2, "0")}
                                             </span>
                                             <ChevronDown
                                                 size={18}

@@ -92,6 +92,12 @@
     min-height: 13.5rem;
 }
 
+.fieldError {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--accent);
+}
+
 .actions {
     display: flex;
     flex-direction: column;

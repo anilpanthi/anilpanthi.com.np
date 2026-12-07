@@ -18,10 +18,10 @@ export default function Services() {
                 <Reveal direction="up" className={servicesStyle.header}>
                     <Tagline style={{ marginBottom: "var(--space-sm)" }}>What I do</Tagline>
                     <Title id="services-heading" style={{ marginBottom: "var(--space-sm)" }}>
-                        Full Stack, Fully Covered
+                        From First Sketch to Launch
                     </Title>
                     <Description>
-                        From clean, intuitive interfaces to scalable backend systems, I build end-to-end web solutions tailored to your goals—focused on speed, reliability, and long-term maintainability.
+                        From the screens people tap on to the server code humming quietly in the background, I handle the whole build with care—keeping things speedy, dependable, and easy for your team to grow with.
                     </Description>
                 </Reveal>
                 <Reveal direction="scale" delay={120}>

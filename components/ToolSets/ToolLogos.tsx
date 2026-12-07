@@ -1,4 +1,24 @@
-import React from "react";
+import React, { useId } from "react";
+
+export const GeminiLogo = () => {
+    const gradId = useId();
+    return (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+                <linearGradient id={gradId} x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#1BA1E3" />
+                    <stop offset="45%" stopColor="#5489D6" />
+                    <stop offset="78%" stopColor="#9B72CB" />
+                    <stop offset="100%" stopColor="#D96570" />
+                </linearGradient>
+            </defs>
+            <path
+                d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"
+                fill={`url(#${gradId})`}
+            />
+        </svg>
+    );
+};
 
 export const ClaudeLogo = () => (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -70,6 +90,27 @@ export const JavaScriptLogo = () => (
         <path
             d="M11.6 11.2V16.6C11.6 18.4 10.5 19.2 9 19.2C8 19.2 7.2 18.9 6.7 18.4L7.5 17C7.9 17.4 8.3 17.6 8.8 17.6C9.5 17.6 9.8 17.2 9.8 16.4V11.2H11.6ZM13.3 16.9C13.9 17.3 14.7 17.6 15.6 17.6C16.5 17.6 17 17.2 17 16.7C17 16.2 16.6 15.9 15.4 15.5C13.8 15 12.9 14.2 12.9 13.1C12.9 11.7 14.1 10.8 15.9 10.8C16.9 10.8 17.7 11 18.3 11.4L17.7 12.9C17.2 12.6 16.6 12.4 15.9 12.4C15.1 12.4 14.7 12.7 14.7 13.1C14.7 13.6 15.1 13.8 16.3 14.2C18 14.8 18.8 15.6 18.8 16.7C18.8 18.2 17.6 19.2 15.5 19.2C14.4 19.2 13.4 18.9 12.7 18.5L13.3 16.9Z"
             fill="#1A1A1A"
+        />
+    </svg>
+);
+
+export const PhpLogo = () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <ellipse
+            cx="12"
+            cy="12"
+            rx="10.6"
+            ry="6.4"
+            fill="#777BB4"
+            stroke="#4F5B93"
+            strokeWidth="1.2"
+        />
+        <path
+            d="M5.4 15.1L6.2 10.1H7.9C8.9 10.1 9.3 10.7 9.1 11.6C8.9 12.5 8.3 13 7.3 13H5.8M10.3 13L11.1 8.4M10.7 10.2H12.5C13.3 10.2 13.7 10.7 13.5 11.6L13.2 13M14.5 15.1L15.3 10.1H17C18 10.1 18.4 10.7 18.2 11.6C18 12.5 17.4 13 16.4 13H14.9"
+            stroke="#FFFFFF"
+            strokeWidth="1.45"
+            strokeLinecap="round"
+            strokeLinejoin="round"
         />
     </svg>
 );
@@ -193,6 +234,16 @@ export const SanityLogo = () => (
     </svg>
 );
 
+export const PayloadLogo = () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+            d="M10.2 3.6L18.9 8.6V18.6L15.7 20.4V10.5L7 5.5L10.2 3.6Z"
+            fill="currentColor"
+        />
+        <path d="M5.1 12.2L10.5 15.3L5.1 18.4V12.2Z" fill="currentColor" />
+    </svg>
+);
+
 export const StrapiLogo = () => (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M12 4H20V12H12V4Z" fill="#4945FF" />
@@ -212,5 +263,100 @@ export const WordPressLogo = () => (
             strokeLinecap="round"
             strokeLinejoin="round"
         />
+    </svg>
+);
+
+export const MysqlLogo = () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+            d="M4.8 15.8C5.8 10.8 9.2 6.8 14.3 5.5C17 4.8 19.2 5.6 20.1 7.2C18.8 7.5 17.7 8.4 17.2 9.5C17.5 11.4 16.8 13.4 15.2 14.7C13.6 16.1 11.4 16.5 9.4 16"
+            stroke="#00758F"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        />
+        <path
+            d="M11.6 6.6L12.9 4.2L14.5 5.5"
+            stroke="#00758F"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        />
+        <circle cx="16.4" cy="7.6" r="0.9" fill="#00758F" />
+        <path
+            d="M4.2 18.2C7.8 19.7 13.2 19.8 19.4 18.2"
+            stroke="#F29111"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+        />
+    </svg>
+);
+
+export const PostgresLogo = () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+            d="M12 4.2C8.3 4.2 5.3 6.6 5.1 10.1C4.9 12.8 6.4 14.9 8.5 15.7L9.1 18.9C9.3 19.9 10.1 20.5 11 20.4C11.9 20.3 12.5 19.5 12.4 18.5L12.1 15.8C13.1 16 14.1 16.1 15.2 15.8C17.5 15.1 19.1 12.9 18.9 10.1C18.7 6.6 15.7 4.2 12 4.2Z"
+            fill="#336791"
+            fillOpacity="0.16"
+            stroke="#336791"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+        />
+        <path
+            d="M8.5 7.4C7.3 8.1 6.7 9.5 7 11.2M15.5 7.4C16.7 8.1 17.3 9.5 17 11.2M12 11.8V16"
+            stroke="#336791"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+        />
+        <circle cx="9.9" cy="9.9" r="0.9" fill="#336791" />
+        <circle cx="14.1" cy="9.9" r="0.9" fill="#336791" />
+    </svg>
+);
+
+export const SqliteLogo = () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="4" fill="#0F80CC" />
+        <path
+            d="M7.2 17.4C8.4 13.4 11.8 9.2 17.2 6.6C16.4 10.6 13.8 14 9.6 15.5"
+            stroke="#FFFFFF"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        />
+        <path
+            d="M11.6 10.9L14.5 10.4M9.8 13.2L12.9 12.9"
+            stroke="#BAE2FF"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+        />
+    </svg>
+);
+
+export const MongoLogo = () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+            d="M12 2.4C8.4 6.2 7.2 10.6 7.8 14.4C8.3 17.2 9.9 18.8 11.4 19.6L12 21.6V2.4Z"
+            fill="#13AA52"
+        />
+        <path
+            d="M12 2.4C15.6 6.2 16.8 10.6 16.2 14.4C15.7 17.2 14.1 18.8 12.6 19.6L12 21.6V2.4Z"
+            fill="#0F8240"
+        />
+        <path
+            d="M12 18.4V21.8"
+            stroke="#A3B1AA"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+        />
+    </svg>
+);
+
+export const FigmaLogo = () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9 3H12V9H9A3 3 0 0 1 9 3Z" fill="#F24E1E" />
+        <path d="M12 3H15A3 3 0 0 1 15 9H12V3Z" fill="#FF7262" />
+        <path d="M9 9H12V15H9A3 3 0 0 1 9 9Z" fill="#A259FF" />
+        <circle cx="15" cy="12" r="3" fill="#1ABCFE" />
+        <path d="M9 15H12V18A3 3 0 1 1 9 15Z" fill="#0ACF83" />
     </svg>
 );

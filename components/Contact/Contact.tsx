@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import type { Editor } from "@tiptap/react";
 import { CheckCircle2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { Button } from "../Ui/Buttons/Button";
 import Description from "../Ui/Descriptions/Description";
 import Reveal from "../Ui/Reveal/Reveal";
 import Tagline from "../Ui/Taglines/Tagline";
 import Title from "../Ui/Titles/Title";
+import MessageEditor from "./MessageEditor";
 import styles from "./Contact.module.css";
 
 export default function Contact() {
@@ -15,20 +17,37 @@ export default function Contact() {
         email: "",
         message: "",
     });
+    const [messageEmpty, setMessageEmpty] = useState(true);
+    const [messageError, setMessageError] = useState("");
     const [submitted, setSubmitted] = useState(false);
+    const messageEditorRef = useRef<Editor | null>(null);
 
-    const handleChange = (
-        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-    ) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
         if (submitted) setSubmitted(false);
     };
 
+    const handleMessageChange = (html: string, isEmpty: boolean) => {
+        setFormData((prev) => ({ ...prev, message: html }));
+        setMessageEmpty(isEmpty);
+        if (!isEmpty && messageError) {
+            setMessageError("");
+        }
+        if (submitted) setSubmitted(false);
+    };
+
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (messageEmpty) {
+            setMessageError("Please enter your message before submitting.");
+            messageEditorRef.current?.commands.focus();
+            return;
+        }
+        setMessageError("");
         setSubmitted(true);
         setFormData({ name: "", email: "", message: "" });
+        setMessageEmpty(true);
     };
 
     return (
@@ -76,20 +95,30 @@ export default function Contact() {
                         </div>
 
                         <div className={styles.field}>
-                            <label htmlFor="contact-message" className={styles.label}>
+                            <label
+                                id="contact-message-label"
+                                htmlFor="contact-message"
+                                className={styles.label}
+                                onClick={() => messageEditorRef.current?.commands.focus()}
+                            >
                                 Your message
                                 <span className={styles.required} aria-hidden="true">*</span>
                             </label>
-                            <textarea
+                            <MessageEditor
                                 id="contact-message"
-                                name="message"
-                                rows={5}
-                                required
+                                labelId="contact-message-label"
                                 value={formData.message}
-                                onChange={handleChange}
-                                placeholder="Enter details about your project ideas"
-                                className={styles.textarea}
+                                required
+                                hasError={Boolean(messageError)}
+                                describedBy={messageError ? "contact-message-error" : undefined}
+                                onChange={handleMessageChange}
+                                editorRef={messageEditorRef}
                             />
+                            {messageError && (
+                                <p id="contact-message-error" className={styles.fieldError} role="alert">
+                                    {messageError}
+                                </p>
+                            )}
                         </div>
 
                         <div className={styles.actions}>

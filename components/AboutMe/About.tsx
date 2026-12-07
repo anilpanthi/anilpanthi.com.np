@@ -230,7 +230,7 @@ export default function About() {
                         Building with purpose
                     </Title>
                     <Description style={{ marginBottom: 'var(--space-lg)' }}>
-                        I am a full-stack web developer who enjoys bringing ideas to life. I focus on solving real problems, keeping things practical, and getting the details right.
+                        I&apos;m a full-stack developer based in Nepal who genuinely loves building things for the web. I like keeping things straightforward—listening closely, sorting out the messy parts behind the scenes, and crafting work I&apos;m proud to put my name on.
                     </Description>
 
                     <Button
