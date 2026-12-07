@@ -9,7 +9,6 @@ import Title from "../Ui/Titles/Title";
 import {
     ChatGPTLogo,
     ClaudeLogo,
-    CopilotLogo,
     CursorLogo,
     ExpressLogo,
     FigmaLogo,
@@ -23,9 +22,7 @@ import {
     PayloadLogo,
     PhpLogo,
     PostgresLogo,
-    PrismaLogo,
     ReactLogo,
-    SanityLogo,
     SqliteLogo,
     StrapiLogo,
     TailwindLogo,
