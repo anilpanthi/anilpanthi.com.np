@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Button } from "../Ui/Buttons/Button";
 import Reveal from "../Ui/Reveal/Reveal";
@@ -14,6 +15,8 @@ interface ProjectItem {
     description: string;
     tags: string[];
     href: string;
+    image?: string;
+    imageAlt?: string;
 }
 
 const PROJECTS: ProjectItem[] = [
@@ -27,6 +30,8 @@ const PROJECTS: ProjectItem[] = [
             "A full-featured travel and tour discovery platform built for fast browsing, curated itineraries, and effortless content updates powered by a headless CMS.",
         tags: ["Next.js", "TypeScript", "React", "Payload CMS"],
         href: "/portfolio/colleagues-travel-and-tours",
+        image: "/colleagues-travel-tours.png",
+        imageAlt: "Colleagues Travel And Tours website preview",
     },
     {
         id: "revive-educare-network",
@@ -75,10 +80,10 @@ export default function Works() {
                                 <Reveal
                                     direction={isReversed ? "right" : "left"}
                                     className={styles.media}
-                                    aria-hidden="true"
+                                    aria-hidden={project.image ? undefined : true}
                                 >
                                     <div className={styles.browserFrame}>
-                                        <div className={styles.browserBar}>
+                                        <div className={styles.browserBar} aria-hidden="true">
                                             <div className={styles.browserDots}>
                                                 <span />
                                                 <span />
@@ -88,15 +93,27 @@ export default function Works() {
                                             <span className={styles.mediaNumber}>{project.number}</span>
                                         </div>
 
-                                        <div className={styles.browserCanvas}>
-                                            <div className={styles.canvasBadge}>{project.category}</div>
-                                            <div className={styles.canvasTitle}>{project.title}</div>
-                                            <div className={styles.canvasBlocks}>
-                                                <span className={styles.canvasBlockWide} />
-                                                <span className={styles.canvasBlock} />
-                                                <span className={styles.canvasBlock} />
+                                        {project.image ? (
+                                            <div className={styles.browserImageWrap}>
+                                                <Image
+                                                    src={project.image}
+                                                    alt={project.imageAlt ?? `${project.title} preview`}
+                                                    fill
+                                                    sizes="(max-width: 900px) 100vw, 45vw"
+                                                    className={styles.projectImage}
+                                                />
                                             </div>
-                                        </div>
+                                        ) : (
+                                            <div className={styles.browserCanvas} aria-hidden="true">
+                                                <div className={styles.canvasBadge}>{project.category}</div>
+                                                <div className={styles.canvasTitle}>{project.title}</div>
+                                                <div className={styles.canvasBlocks}>
+                                                    <span className={styles.canvasBlockWide} />
+                                                    <span className={styles.canvasBlock} />
+                                                    <span className={styles.canvasBlock} />
+                                                </div>
+                                            </div>
+                                        )}
                                     </div>
                                 </Reveal>
 

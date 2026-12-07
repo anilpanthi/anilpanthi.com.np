@@ -72,22 +72,22 @@ const WhatsAppIcon = () => (
 
 const socialLinks = [
     {
-        href: "https://linkedin.com",
+        href: "https://www.linkedin.com/in/anil-panthi-045b80b8/",
         label: "LinkedIn",
         icon: <LinkedInIcon />,
     },
     {
-        href: "https://twitter.com",
+        href: "https://twitter.com/im__an1l",
         label: "Twitter",
         icon: <TwitterIcon />,
     },
     {
-        href: "https://facebook.com",
+        href: "https://www.facebook.com/profile.php?id=61594033029421",
         label: "Facebook",
         icon: <FacebookIcon />,
     },
     {
-        href: "https://wa.me/9779811639300",
+        href: "https://wa.me/9779841834500",
         label: "WhatsApp",
         icon: <WhatsAppIcon />,
     },

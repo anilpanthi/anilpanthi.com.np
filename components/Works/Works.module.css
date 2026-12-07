@@ -138,6 +138,25 @@
     color: var(--primary);
 }
 
+.browserImageWrap {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--surface--secondary);
+}
+
+.projectImage {
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projectRow:hover .projectImage {
+    transform: scale(1.02);
+}
+
 .browserCanvas {
     flex: 1;
     padding: 2.2rem;
@@ -310,5 +329,17 @@
 
     .detailsButton {
         width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .media,
+    .projectImage {
+        transition: none;
+    }
+
+    .projectRow:hover .media,
+    .projectRow:hover .projectImage {
+        transform: none;
     }
 }

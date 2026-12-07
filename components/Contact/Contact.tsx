@@ -131,8 +131,8 @@ export default function Contact() {
                         </li>
                         <li className={styles.detailItem}>
                             <Phone size={16} aria-hidden="true" className={styles.detailIcon} />
-                            <a href="tel:+9779811639300" className={styles.detailLink}>
-                                +977-9811639300
+                            <a href="tel:+9779841834500" className={styles.detailLink}>
+                                +977-9841834500
                             </a>
                         </li>
                         <li className={styles.detailItem}>

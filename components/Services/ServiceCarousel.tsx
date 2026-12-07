@@ -114,8 +114,6 @@ export default function ServiceCarousel() {
         return () => window.clearInterval(timer);
     }, [isPaused, isManuallyPaused, goNext]);
 
-    const activeItem = SERVICES[activeIndex];
-
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
         if (e.key === "ArrowLeft") {
             e.preventDefault();
@@ -175,29 +173,46 @@ export default function ServiceCarousel() {
                 </button>
 
                 <div className={styles.stage}>
-                    <article
-                        key={activeItem.id}
-                        className={`${styles.card} ${styles.cardActive} ${slideMotionClass}`}
-                        aria-current="true"
-                    >
-                        <span className={styles.cardNumber}>{activeItem.number}</span>
-                        <div className={styles.iconCircle}>{activeItem.icon}</div>
-                        <h3 className={styles.cardTitle}>{activeItem.title}</h3>
-                        <p className={styles.cardDescription}>{activeItem.description}</p>
+                    {SERVICES.map((service, index) => {
+                        const isActive = index === activeIndex;
 
-                        <ul className={styles.tagList} aria-label="Included capabilities">
-                            {activeItem.tags.map((tag) => (
-                                <li key={tag} className={styles.tag}>
-                                    {tag}
-                                </li>
-                            ))}
-                        </ul>
+                        return (
+                            <article
+                                key={isActive ? `${service.id}-active` : service.id}
+                                role="group"
+                                aria-roledescription="slide"
+                                aria-label={`${index + 1} of ${total}`}
+                                aria-hidden={!isActive}
+                                inert={!isActive}
+                                className={`${styles.card} ${styles.cardActive} ${
+                                    isActive ? slideMotionClass : styles.cardHidden
+                                }`}
+                                aria-current={isActive ? "true" : undefined}
+                            >
+                                <span className={styles.cardNumber}>{service.number}</span>
+                                <div className={styles.iconCircle}>{service.icon}</div>
+                                <h3 className={styles.cardTitle}>{service.title}</h3>
+                                <p className={styles.cardDescription}>{service.description}</p>
 
-                        <Link href="#contact" className={styles.cardLink}>
-                            <span>Discuss this service</span>
-                            <ArrowRight size={15} aria-hidden="true" />
-                        </Link>
-                    </article>
+                                <ul className={styles.tagList} aria-label="Included capabilities">
+                                    {service.tags.map((tag) => (
+                                        <li key={tag} className={styles.tag}>
+                                            {tag}
+                                        </li>
+                                    ))}
+                                </ul>
+
+                                <Link
+                                    href="#contact"
+                                    className={styles.cardLink}
+                                    tabIndex={isActive ? undefined : -1}
+                                >
+                                    <span>Discuss this service</span>
+                                    <ArrowRight size={15} aria-hidden="true" />
+                                </Link>
+                            </article>
+                        );
+                    })}
                 </div>
 
                 <button

@@ -68,9 +68,9 @@
 
 	/* Layout */
 	--grid-gutter: clamp(1.6rem, 2vw, 2.4rem);
-	--grid-margin-min: clamp(0rem, 4vw - 1.6rem, 4rem);
+	--grid-margin-min: clamp(1.4rem, 7vw - 1.2rem, 10rem);
 	--grid-margin: minmax(var(--grid-margin-min), 1fr);
-	--content-max-width: 128rem;
+	--content-max-width: 112rem;
 	--col-max: calc((var(--content-max-width) - (11 * var(--grid-gutter))) / 12);
 }
 
