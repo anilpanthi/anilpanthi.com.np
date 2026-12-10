@@ -30,7 +30,7 @@ const PROJECTS: ProjectItem[] = [
         description:
             "A full-featured travel and tour discovery platform built for fast browsing, curated itineraries, and effortless content updates powered by a headless CMS.",
         tags: ["Next.js", "TypeScript", "React", "Payload CMS"],
-        href: "/portfolio/colleagues-travel-and-tours",
+        href: "https://colleaguestravel.com",
         image: "/colleagues-travel-tours.png",
         imageAlt: "Colleagues Travel And Tours website preview",
     },
