@@ -152,6 +152,7 @@ export default function Works() {
                                         href={project.href}
                                         appearance="primary"
                                         size="md"
+                                        target="_blank"
                                         iconRight={<ArrowRight size={16} aria-hidden="true" />}
                                         className={styles.detailsButton}
                                     >
