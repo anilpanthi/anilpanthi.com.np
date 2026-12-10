@@ -19,7 +19,7 @@ export default function Hero() {
                 <Title as="h1" style={{ marginBottom: 'var(--space-md)' }}>
                     Building Modern Web
                     Products People{' '}
-                    <span className={HeroStyle.titleAccent}>Trust</span>.
+                    <span className={HeroStyle.titleAccent}>Admire</span>.
                 </Title>
                 <Description style={{ marginBottom: 'var(--space-lg)' }}>
                     I love taking a rough idea and shaping it into something fast, thoughtful, and genuinely enjoyable to use. Whether it&apos;s a clean website or a full web app, I care about the small details that make it feel effortless.
