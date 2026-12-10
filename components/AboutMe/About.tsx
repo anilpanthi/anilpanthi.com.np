@@ -234,7 +234,8 @@ export default function About() {
                     </Description>
 
                     <Button
-                        href="#contact"
+                        href="https://docs.google.com/document/d/1K7x86GqWHPuqiI149oG1Uhp1_X0fZ4lz77ju_zgXhSU/edit?usp=sharing"
+                        target="_blank"
                         appearance="primary"
                         size="lg"
                         iconLeft={<Eye size={17} aria-hidden="true" />}
