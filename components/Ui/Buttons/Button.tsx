@@ -75,18 +75,35 @@ export const Button: React.FC<ButtonProps> = ({
 
     if (href) {
         const isHashLink = href.startsWith('#')
-        const { onClick, target, ...anchorRest } = rest as React.AnchorHTMLAttributes<HTMLAnchorElement>
+        const isExternalLink =
+            /^(https?:)?\/\//i.test(href) ||
+            href.startsWith('mailto:') ||
+            href.startsWith('tel:')
+        const {
+            onClick,
+            target,
+            rel,
+            ...anchorRest
+        } = rest as React.AnchorHTMLAttributes<HTMLAnchorElement>
 
-        if (isHashLink) {
+        const resolvedRel =
+            target === '_blank'
+                ? Array.from(new Set([...(rel ? rel.split(/\s+/) : []), 'noopener']))
+                      .filter(Boolean)
+                      .join(' ')
+                : rel
+
+        if (isHashLink || isExternalLink) {
             return (
                 <a
                     href={href}
                     target={target}
+                    rel={resolvedRel}
                     className={classes}
                     data-motion-action="true"
                     onClick={(event) => {
                         onClick?.(event)
-                        if (!target || target === '_self') {
+                        if (isHashLink && (!target || target === '_self')) {
                             scrollToHashTarget(href, event)
                         }
                     }}
@@ -102,6 +119,7 @@ export const Button: React.FC<ButtonProps> = ({
                 href={href}
                 prefetch
                 target={target}
+                rel={resolvedRel}
                 className={classes}
                 data-motion-action="true"
                 onClick={onClick}

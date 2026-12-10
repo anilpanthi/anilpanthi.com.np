@@ -153,6 +153,7 @@ export default function Works() {
                                         appearance="primary"
                                         size="md"
                                         target="_blank"
+                                        rel="noopener"
                                         iconRight={<ArrowRight size={16} aria-hidden="true" />}
                                         className={styles.detailsButton}
                                     >
