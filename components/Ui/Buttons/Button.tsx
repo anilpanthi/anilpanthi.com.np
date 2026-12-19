@@ -37,6 +37,7 @@ interface NativeButtonProps extends BaseProps, React.ButtonHTMLAttributes<HTMLBu
 interface LinkButtonProps extends BaseProps, React.AnchorHTMLAttributes<HTMLAnchorElement> {
     href: string
     target?: string
+    prefetch?: boolean
 }
 
 type ButtonProps = NativeButtonProps | LinkButtonProps
@@ -83,8 +84,9 @@ export const Button: React.FC<ButtonProps> = ({
             onClick,
             target,
             rel,
+            prefetch = true,
             ...anchorRest
-        } = rest as React.AnchorHTMLAttributes<HTMLAnchorElement>
+        } = rest as React.AnchorHTMLAttributes<HTMLAnchorElement> & { prefetch?: boolean }
 
         const resolvedRel =
             target === '_blank'
@@ -117,7 +119,7 @@ export const Button: React.FC<ButtonProps> = ({
         return (
             <Link
                 href={href}
-                prefetch
+                prefetch={prefetch}
                 target={target}
                 rel={resolvedRel}
                 className={classes}

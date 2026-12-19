@@ -150,6 +150,7 @@ export default function Works() {
 
                                     <Button
                                         href={project.href}
+                                        prefetch={false}
                                         appearance="primary"
                                         size="md"
                                         target="_blank"

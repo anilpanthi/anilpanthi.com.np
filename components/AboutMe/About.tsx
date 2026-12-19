@@ -177,7 +177,7 @@ export default function About() {
                                             fill
                                             sizes="(max-width: 960px) 100vw, 42rem"
                                             className={AbtStyle.portraitImage}
-                                            priority={index === 0}
+                                            preload={index === 0}
                                         />
                                     </div>
 

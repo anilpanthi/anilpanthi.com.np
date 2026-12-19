@@ -10,7 +10,7 @@ export default function Logo() {
                 height={32}
                 alt="Anil Panthi"
                 className={styles.logoLight}
-                priority
+                preload
             />
             <Image
                 src="/imgs/LogoDark.svg"
@@ -18,7 +18,7 @@ export default function Logo() {
                 height={32}
                 alt="Anil Panthi"
                 className={styles.logoDark}
-                priority
+                preload
             />
         </div>
     );
